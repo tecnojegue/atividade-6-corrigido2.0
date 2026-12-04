@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academia · Painel de clientes</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏋️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="offline" id="offline" hidden>
+  Não consegui falar com a API. Abra o terminal na pasta do projeto e rode <code>npm start</code>.
+  <button class="link" id="retry">Tentar de novo</button>
+</div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div>
+      <h1>Academia</h1>
+      <p class="sub">Fichas de treino e mensalidades dos clientes</p>
+    </div>
+    <button class="btn primary" id="novo">+ Novo cliente</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" aria-label="Resumo">
+    <div class="stat"><span class="stat-n" id="s-total">–</span><span class="stat-l">clientes</span></div>
+    <div class="stat"><span class="stat-n" id="s-receita">–</span><span class="stat-l">receita mensal</span></div>
+    <div class="stat"><span class="stat-n" id="s-hoje">–</span><span class="stat-l" id="s-hoje-l">treinam hoje</span></div>
+    <div class="stat"><span class="stat-n" id="s-ticket">–</span><span class="stat-l">mensalidade média</span></div>
+  </section>
+
+  <section class="tools">
+    <label class="search">
+      <span class="sr">Buscar por nome</span>
+      <input type="search" id="f-nome" placeholder="Buscar por nome…" autocomplete="off">
+    </label>
+    <label>
+      <span class="sr">Dia de treino</span>
+      <select id="f-dia">
+        <option value="">Todos os dias</option>
+        <option>segunda</option><option>terça</option><option>quarta</option>
+        <option>quinta</option><option>sexta</option><option>sábado</option><option>domingo</option>
+      </select>
+    </label>
+    <label>
+      <span class="sr">Personal trainer</span>
+      <select id="f-pt"><option value="">Todos os personais</option></select>
+    </label>
+  </section>
+
+  <section class="list" id="lista" aria-live="polite">
+    <div class="list-head" aria-hidden="true">
+      <span>Cliente</span><span>Semana</span><span>Horário</span><span>Treinos</span><span class="r">Mensalidade</span><span></span>
+    </div>
+    <div id="rows"></div>
+    <div class="empty" id="empty" hidden></div>
+  </section>
+</main>
+
+<!-- Formulário -->
+<dialog id="dlg-form">
+  <form id="form" novalidate>
+    <div class="dlg-head">
+      <h2 id="form-titulo">Novo cliente</h2>
+      <button type="button" class="x" data-close aria-label="Fechar">×</button>
+    </div>
+
+    <div class="field">
+      <label for="nome">Nome</label>
+      <input id="nome" name="nome" maxlength="100" autocomplete="off" placeholder="Ex.: Maria Silva">
+      <small class="err" data-err="nome"></small>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="horario">Horário</label>
+        <input id="horario" name="horario" type="time">
+        <small class="err" data-err="horario"></small>
+      </div>
+      <div class="field">
+        <span class="lbl">Mensalidade</span>
+        <div class="plano" id="plano" aria-live="polite">
+          <b id="plano-valor">–</b>
+          <small id="plano-desc">Marque os dias de treino</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="lbl" id="lbl-dias">Dias de treino <span class="hint">(o valor depende da quantidade de dias)</span></span>
+      <div class="days" id="days" role="group" aria-labelledby="lbl-dias"></div>
+      <small class="err" data-err="diasTreino"></small>
+    </div>
+
+    <div class="field">
+      <label for="treino-in">Treinos <span class="hint">(Enter ou vírgula para adicionar)</span></label>
+      <div class="tags" id="tags">
+        <input id="treino-in" autocomplete="off" placeholder="Ex.: Peito e tríceps">
+      </div>
+      <small class="err" data-err="treinos"></small>
+    </div>
+
+    <div class="field">
+      <label for="personalTrainer">Personal trainer <span class="hint">(opcional)</span></label>
+      <input id="personalTrainer" name="personalTrainer" autocomplete="off" placeholder="Ex.: João">
+      <small class="err" data-err="personalTrainer"></small>
+    </div>
+
+    <p class="err form-err" id="form-err" hidden></p>
+
+    <div class="dlg-foot">
+      <button type="button" class="btn" data-close>Cancelar</button>
+      <button type="submit" class="btn primary" id="salvar">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Confirmar exclusão -->
+<dialog id="dlg-del" class="small">
+  <div class="dlg-head"><h2>Excluir cliente</h2></div>
+  <p id="del-msg"></p>
+  <div class="dlg-foot">
+    <button type="button" class="btn" data-close>Cancelar</button>
+    <button type="button" class="btn danger" id="del-ok">Excluir</button>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
