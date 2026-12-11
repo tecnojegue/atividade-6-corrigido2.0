@@ -1,29 +1,20 @@
 # Academia API
 
-API REST em **Express 5** (arquitetura monolítica, sem autenticação) para gerenciar clientes de uma academia.
+API REST em **Express 5** (arquitetura **monolítica**, sem autenticação) para gerenciar clientes de uma academia.
+Todo o código da API está em um único arquivo: `server.js`.
 Persistência em arquivo JSON (`academia.json`).
 
 ## Como rodar
 ```bash
 npm install
-npm start        # depois abra http://localhost:3000 no navegador
-npm test         # testes automatizados (node:test, sem dependências extras)
+npm start        # servidor em http://localhost:3000
 ```
-A **interface web** é servida pelo próprio Express em `http://localhost:3000`.
-Não abra o `index.html` direto da pasta nem pelo explorador de arquivos: o servidor precisa estar rodando (`npm start`).
 
 ## Estrutura
 ```
-server.js                  # sobe o servidor
-public/                    # interface web (index.html, style.css, app.js)
-src/app.js                 # middlewares e rotas
-src/routes/                # definição das rotas
-src/controllers/           # regras de cada endpoint
-src/validators/            # validação do corpo da requisição
-src/middlewares/           # validação de :id, 404 e tratamento de erros
-src/config/planos.js         # tabela de preços por dias de treino
-src/database/db.js         # leitura/escrita do JSON
-tests/                     # testes
+server.js        # API completa (config, validação, rotas, erros)
+academia.json    # "banco de dados" em arquivo JSON
+package.json
 ```
 
 ## Recurso `cliente`
@@ -52,7 +43,7 @@ tests/                     # testes
 |---|---|---|---|---|---|---|---|
 | Mensalidade | R$ 79,90 | R$ 99,90 | R$ 119,90 | R$ 139,90 | R$ 159,90 | R$ 169,90 | R$ 179,90 |
 
-Para alterar os valores, edite `src/config/planos.js`.
+Para alterar os valores, edite a constante `PLANOS` no início do `server.js`.
 
 Erros retornam JSON: `{ "erro": "mensagem", "erros": ["..."] }`.
 
